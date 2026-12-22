@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bead Bracelet Weight Estimator</title>
+  <style>
+    :root {
+      --primary: #4a6b5d;
+      --primary-hover: #385247;
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #2c2c2c;
+      --muted: #6e6d68;
+      --border: #e2dfd7;
+      --accent-bg: #eef3f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 28px 32px 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--accent-bg);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .back-btn:hover {
+      background-color: #dde7e1;
+      transform: translateX(-2px);
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .reset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--accent-bg);
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background-color: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+    .result-box {
+      margin-top: 24px;
+      background: var(--accent-bg);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #d5e2db;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .result-row:last-child {
+      margin-bottom: 0;
+      padding-top: 12px;
+      border-top: 1px dashed #c2d4ca;
+    }
+    .result-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .result-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .result-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      text-align: right;
+    }
+    .note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn">← Back to Home</a>
+      <button type="button" id="reset-btn" class="reset-btn">↺ Reset</button>
+    </div>
+
+    <h1>Bead Bracelet Weight Estimator</h1>
+    <p class="subtitle">For round beads only. Select material type and enter bead diameter & count to estimate total weight.</p>
+
+    <div class="input-group">
+      <label for="material">Material Type (Density)</label>
+      <select id="material">
+        <option value="1.06" selected>Baltic Beeswax (1.06 g/cm³)</option>
+        <option value="1.08">Burmese Amber (1.08 g/cm³)</option>
+        <option value="1.03">Mexican Amber (1.03 g/cm³)</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="diameter">Round Bead Diameter (mm)</label>
+      <input type="number" id="diameter" min="0" max="50" step="0.1" placeholder="e.g., 10" />
+    </div>
+
+    <div class="input-group">
+      <label for="count">Number of Beads (pcs)</label>
+      <input type="number" id="count" min="0" max="200" step="1" placeholder="e.g., 18" />
+    </div>
+
+    <div class="result-box">
+      <div class="result-row">
+        <span class="result-label">Single Bead Weight</span>
+        <span class="result-sub" id="single-weight">0.00 g</span>
+      </div>
+
+      <div class="result-row">
+        <span class="result-label">Estimated Total Weight</span>
+        <div>
+          <span class="result-value" id="total-weight">0.00 g</span>
+          <span class="result-sub" id="total-ct">0.0 ct</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      * <strong>Formula:</strong> Calculates spherical volume <code>V = (π / 6) × d³</code> multiplied by bead count and specific gravity. Actual weight may vary slightly due to drill holes and elastic cord.
+    </p>
+  </div>
+
+  <script>
+    const materialSelect = document.getElementById('material');
+    const diameterInput = document.getElementById('diameter');
+    const countInput = document.getElementById('count');
+    const resetBtn = document.getElementById('reset-btn');
+    const singleWeightEl = document.getElementById('single-weight');
+    const totalWeightEl = document.getElementById('total-weight');
+    const totalCtEl = document.getElementById('total-ct');
+
+    function calculateWeight() {
+      const density = parseFloat(materialSelect.value);
+      const dMm = parseFloat(diameterInput.value);
+      const n = parseInt(countInput.value, 10);
+
+      if (!dMm || !n || dMm <= 0 || n <= 0) {
+        singleWeightEl.textContent = '0.00 g';
+        totalWeightEl.textContent = '0.00 g';
+        totalCtEl.textContent = '0.0 ct';
+        return;
+      }
+
+      // Convert diameter from mm to cm, then calculate sphere volume in cm³
+      const dCm = dMm / 10;
+      const singleVolumeCm3 = (Math.PI / 6) * Math.pow(dCm, 3);
+      const singleGrams = singleVolumeCm3 * density;
+      const totalGrams = singleGrams * n;
+      const totalCarats = totalGrams * 5;
+
+      singleWeightEl.textContent = `${singleGrams.toFixed(2)} g`;
+      totalWeightEl.textContent = `${totalGrams.toFixed(2)} g`;
+      totalCtEl.textContent = `${totalCarats.toFixed(1)} ct`;
+    }
+
+    function resetForm() {
+      materialSelect.selectedIndex = 0;
+      diameterInput.value = '';
+      countInput.value = '';
+      calculateWeight();
+      diameterInput.focus();
+    }
+
+    materialSelect.addEventListener('change', calculateWeight);
+    diameterInput.addEventListener('input', calculateWeight);
+    countInput.addEventListener('input', calculateWeight);
+    resetBtn.addEventListener('click', resetForm);
+  </script>
+</body>
+</html>
