@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Practical Tools & Hub</title>
+  <style>
+    :root {
+      --primary: #4a6b5d;
+      --primary-hover: #385247;
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #2c2c2c;
+      --muted: #6e6d68;
+      --border: #e2dfd7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .hub-container {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+    header {
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .bio {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .button-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      padding: 20px 24px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    .nav-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 107, 93, 0.12);
+    }
+    .btn-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .btn-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+    }
+    .arrow {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-left: 16px;
+    }
+    /* Coming soon style for placeholder buttons */
+    .nav-btn.disabled {
+      opacity: 0.6;
+      cursor: default;
+      pointer-events: none;
+    }
+    footer {
+      margin-top: 36px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-container">
+    <header>
+      <h1>Welcome to My Tool Hub</h1>
+      <p class="bio">Simple, free, and practical web calculators & resources.</p>
+    </header>
+
+    <div class="button-grid">
+      <!-- Button 1: Links to your Bead Bracelet Estimator -->
+      <a href="bracelet.html" class="nav-btn">
+        <div>
+          <span class="btn-title">📿 Bead Bracelet Size Estimator</span>
+          <span class="btn-desc">Calculate suitable wrist size from round bead diameter & count.</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- Button 2: Placeholder for your next tool -->
+      <a href="#" class="nav-btn disabled">
+        <div>
+          <span class="btn-title">🛠️ Tool #2 (Coming Soon)</span>
+          <span class="btn-desc">Ready for your next calculator or guide page.</span>
+        </div>
+        <span class="arrow">···</span>
+      </a>
+
+      <!-- Button 3: Placeholder for Contact or Info -->
+      <a href="#" class="nav-btn disabled">
+        <div>
+          <span class="btn-title">📩 About & Contact (Coming Soon)</span>
+          <span class="btn-desc">Learn more or get in touch for custom inquiries.</span>
+        </div>
+        <span class="arrow">···</span>
+      </a>
+    </div>
+
+    <footer>
+      © 2026 Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
