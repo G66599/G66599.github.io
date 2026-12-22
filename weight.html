@@ -163,11 +163,11 @@
     <p class="subtitle">For round beads only. Select material type and enter bead diameter & count to estimate total weight.</p>
 
     <div class="input-group">
-      <label for="material">Material Type (Density)</label>
+      <label for="material">Material Type</label>
       <select id="material">
-        <option value="1.06" selected>Baltic Beeswax (1.06 g/cm³)</option>
-        <option value="1.08">Burmese Amber (1.08 g/cm³)</option>
-        <option value="1.03">Mexican Amber (1.03 g/cm³)</option>
+        <option value="1.06" selected>Baltic Beeswax</option>
+        <option value="1.08">Burmese Amber</option>
+        <option value="1.03">Mexican Amber</option>
       </select>
     </div>
 
@@ -222,7 +222,6 @@
         return;
       }
 
-      // Convert diameter from mm to cm, then calculate sphere volume in cm³
       const dCm = dMm / 10;
       const singleVolumeCm3 = (Math.PI / 6) * Math.pow(dCm, 3);
       const singleGrams = singleVolumeCm3 * density;
