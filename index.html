@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Round Bead Bracelet Size Estimator</title>
+  <style>
+    :root {
+      --primary: #4a6b5d;
+      --primary-hover: #385247;
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #2c2c2c;
+      --muted: #6e6d68;
+      --border: #e2dfd7;
+      --accent-bg: #eef3f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+    .result-box {
+      margin-top: 24px;
+      background: var(--accent-bg);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #d5e2db;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .result-row:last-child {
+      margin-bottom: 0;
+      padding-top: 12px;
+      border-top: 1px dashed #c2d4ca;
+    }
+    .result-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .result-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .result-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      text-align: right;
+    }
+    .note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bead Bracelet Estimator</h1>
+    <p class="subtitle">For round beads only. Enter bead diameter and count to estimate the suitable wrist circumference.</p>
+
+    <div class="input-group">
+      <label for="diameter">Round Bead Diameter (mm)</label>
+      <input type="number" id="diameter" value="10" min="2" max="40" step="0.5" placeholder="e.g., 8, 10, 12" />
+    </div>
+
+    <div class="input-group">
+      <label for="count">Number of Beads (pcs)</label>
+      <input type="number" id="count" value="18" min="5" max="100" step="1" placeholder="e.g., 18" />
+    </div>
+
+    <div class="result-box" id="results">
+      <div class="result-row">
+        <span class="result-label">Est. Inner Circumference</span>
+        <div>
+          <span class="result-value" id="inner-cm">-- cm</span>
+          <span class="result-sub" id="inner-in">-- in</span>
+        </div>
+      </div>
+
+      <div class="result-row">
+        <span class="result-label">Recommended Wrist Size</span>
+        <div>
+          <span class="result-value" id="wrist-cm">-- cm</span>
+          <span class="result-sub" id="wrist-in">-- in</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      * <strong>Estimation Formula:</strong> Accounts for the geometric curvature of round beads where the inner ring circumference is shorter than the centerline sum: <code>Inner Circ. ≈ π × (N × d / π - d)</code>. Recommended wrist size allows a standard 0.5–1.0 cm comfort allowance.
+    </p>
+  </div>
+
+  <script>
+    const diameterInput = document.getElementById('diameter');
+    const countInput = document.getElementById('count');
+    const innerCmEl = document.getElementById('inner-cm');
+    const innerInEl = document.getElementById('inner-in');
+    const wristCmEl = document.getElementById('wrist-cm');
+    const wristInEl = document.getElementById('wrist-in');
+
+    function calculate() {
+      const d = parseFloat(diameterInput.value);
+      const n = parseInt(countInput.value, 10);
+
+      if (!d || !n || d <= 0 || n < 4) {
+        innerCmEl.textContent = '-- cm';
+        innerInEl.textContent = '-- in';
+        wristCmEl.textContent = '-- cm';
+        wristInEl.textContent = '-- in';
+        return;
+      }
+
+      // Geometric inner circumference for round beads: (N * d) - (pi * d)
+      const innerMm = (n * d) - (Math.PI * d);
+      const innerCm = Math.max(0, innerMm / 10);
+      const innerIn = innerCm / 2.54;
+
+      // Recommended wrist size: inner circumference minus 0.5cm to 1.0cm comfort gap
+      const maxWristCm = Math.max(0, innerCm - 0.5);
+      const minWristCm = Math.max(0, innerCm - 1.0);
+      const minWristIn = minWristCm / 2.54;
+      const maxWristIn = maxWristCm / 2.54;
+
+      innerCmEl.textContent = `${innerCm.toFixed(1)} cm`;
+      innerInEl.textContent = `${innerIn.toFixed(2)} in`;
+      wristCmEl.textContent = `${minWristCm.toFixed(1)} – ${maxWristCm.toFixed(1)} cm`;
+      wristInEl.textContent = `${minWristIn.toFixed(2)} – ${maxWristIn.toFixed(2)} in`;
+    }
+
+    diameterInput.addEventListener('input', calculate);
+    countInput.addEventListener('input', calculate);
+    calculate();
+  </script>
+</body>
+</html>
