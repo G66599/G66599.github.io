@@ -31,9 +31,27 @@
       width: 100%;
       max-width: 460px;
       border-radius: 16px;
-      padding: 32px;
+      padding: 28px 32px 32px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
       border: 1px solid var(--border);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--accent-bg);
+      margin-bottom: 18px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .back-btn:hover {
+      background-color: #dde7e1;
+      transform: translateX(-2px);
     }
     h1 {
       font-size: 1.5rem;
@@ -111,6 +129,8 @@
 </head>
 <body>
   <div class="container">
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
     <h1>Bead Bracelet Estimator</h1>
     <p class="subtitle">For round beads only. Enter bead diameter and count to estimate the suitable wrist circumference.</p>
 
@@ -167,12 +187,10 @@
         return;
       }
 
-      // Geometric inner circumference for round beads: (N * d) - (pi * d)
       const innerMm = (n * d) - (Math.PI * d);
       const innerCm = Math.max(0, innerMm / 10);
       const innerIn = innerCm / 2.54;
 
-      // Recommended wrist size: inner circumference minus 0.5cm to 1.0cm comfort gap
       const maxWristCm = Math.max(0, innerCm - 0.5);
       const minWristCm = Math.max(0, innerCm - 1.0);
       const minWristIn = minWristCm / 2.54;
